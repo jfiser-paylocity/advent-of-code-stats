@@ -100,8 +100,8 @@ $ slack-cli env add EXAMPLE_VARIABLE "example_value"
   `https://adventofcode.com/[year]/leaderboard/private/view/[ID]`. Use a
   comma-separated list for several leaderboards, e.g. `123456,789012`. Members
   are merged by user and the local score is recomputed for the merged set.
-- `SLACK_APP` in `.env` is only used locally by `scripts/deploy.sh` and is not
-  uploaded (see `ENV_UPLOAD_EXCLUDE` in the script).
+- `scripts/deploy.sh` uploads only `.env` keys starting with
+  `ADVENT_OF_CODE_STATS`. Other keys (e.g. `SLACK_APP`) stay local.
 - **Channel ID**: Right-click on the Slack channel, select "View channel
   details", and find the Channel ID at the bottom
 

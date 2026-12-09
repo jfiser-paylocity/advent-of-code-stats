@@ -39,11 +39,10 @@ if [ "$SKIP_TESTS" -eq 0 ]; then
   deno task test
 fi
 
-# Keys in .env that are local-only and must not be uploaded (space-separated).
-ENV_UPLOAD_EXCLUDE="SLACK_APP"
+# Only keys starting with this prefix are uploaded; all others stay local.
+ENV_UPLOAD_PREFIX="ADVENT_OF_CODE_STATS"
 
-# Upload every KEY=VALUE line of .env as a remote env var, except the keys
-# listed in ENV_UPLOAD_EXCLUDE.
+# Upload every KEY=VALUE line of .env whose key starts with ENV_UPLOAD_PREFIX.
 upload_env() {
   [ -f .env ] || { echo ".env not found" >&2; exit 1; }
   echo "==> Uploading env vars from .env"
@@ -58,8 +57,9 @@ upload_env() {
       \'*\') value=${value#\'}; value=${value%\'} ;;
     esac
     [ -n "$key" ] || continue
-    case " $ENV_UPLOAD_EXCLUDE " in
-      *" $key "*) echo "  $key (skipped)"; continue ;;
+    case "$key" in
+      "$ENV_UPLOAD_PREFIX"*) ;;
+      *) echo "  $key (skipped)"; continue ;;
     esac
     echo "  $key"
     "$SLACK_CLI" env add --app "$SLACK_APP" "$key" "$value"
