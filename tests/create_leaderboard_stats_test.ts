@@ -108,7 +108,7 @@ Deno.test("anonymous first solver is reported as Anonymous", async () => {
     completion_day_level: [solved(3, 1, 2)],
   };
   const { stats } = await run([alice, anon], DEC_3);
-  assertEquals(stats.first_solution_today_by, "Anonymous");
+  assertEquals(stats.first_solution_today_by, "Anonymous #3");
 });
 
 Deno.test("nobody solved today's part 2 yet", async () => {

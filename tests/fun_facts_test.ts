@@ -136,7 +136,7 @@ Deno.test("hardest day is the one with the biggest silver-gold gap", () => {
 });
 
 Deno.test("top three ranks by local score", () => {
-  assertEquals(topThree(members), "🏆 Top 2: Anonymous 70, Alice 50");
+  assertEquals(topThree(members), "🏆 Top 2: Anonymous (70), Alice (50)");
   assertEquals(topThree([]), undefined);
   assertEquals(
     topThree([{ ...alice, local_score: 0 }, { ...bob, local_score: 0 }]),
@@ -182,5 +182,15 @@ Deno.test("hardest day percentage is the difference of rounded chart values", ()
   assertEquals(
     hardestDay(trio as typeof members, 1)?.includes("day 1, 34%"),
     true,
+  );
+});
+
+Deno.test("anonymous members are told apart by id", () => {
+  assertEquals(
+    topThree([
+      { id: 7, stars: 1, local_score: 9, completion_day_level: [] },
+      { id: 8, stars: 1, local_score: 5, completion_day_level: [] },
+    ]),
+    "🏆 Top 2: Anonymous #7 (9), Anonymous #8 (5)",
   );
 });

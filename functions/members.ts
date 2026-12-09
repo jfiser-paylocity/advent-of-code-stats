@@ -13,8 +13,9 @@ export type Member = {
   }[];
 };
 
-export const displayName = (member: { name?: string }) =>
-  member.name || "Anonymous";
+export const displayName = (member: { name?: string; id?: number }) =>
+  member.name ||
+  (member.id !== undefined ? `Anonymous #${member.id}` : "Anonymous");
 
 /** Whole-number share of `total`, 0 when `total` is 0 (instead of NaN). */
 export const sharePercent = (count: number, total: number) =>

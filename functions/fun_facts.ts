@@ -281,7 +281,7 @@ export function topThree(members: Member[]): string | undefined {
     return undefined;
   }
   return `🏆 Top ${ranked.length}: ${
-    ranked.map((r) => `${r.name} ${r.score}`).join(", ")
+    ranked.map((r) => `${r.name} (${r.score})`).join(", ")
   }`;
 }
 
